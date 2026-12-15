@@ -53,3 +53,24 @@ test('loopback API authenticates sessions, rejects foreign origins and deduplica
     assert.equal((await fetch(url + '/api/session', { method: 'OPTIONS', headers: { Origin: 'https://evil.example' } })).status, 403);
   } finally { await service.close(); store.close(); }
 });
+
+test('automatic loopback addresses stay in the high range and explicit ports stay fixed',async()=>{
+  const store=new Store(':memory:');
+  const manager={close:async()=>{}} as unknown as RuntimeManager;
+  const options={store,manager,root:resolve('.'),workspaces:[],port:0};
+  const first=await startService(options);
+  try{
+    const port=Number(new URL(first.origin).port);
+    assert.ok(port>=49152&&port<=65535);
+    await assert.rejects(startService({...options,port}),{code:'EADDRINUSE'});
+    for(let i=0;i<4;i++){
+      const next=await startService(options);
+      try{
+        assert.notEqual(next.origin,first.origin);
+        assert.match(next.origin,/^http:\/\/127\.0\.0\.1:/);
+        assert.ok(Number(new URL(next.origin).port)>=49152);
+        assert.equal((await fetch(next.origin+'/api/state')).status,401);
+      }finally{await next.close();}
+    }
+  }finally{await first.close();store.close();}
+});

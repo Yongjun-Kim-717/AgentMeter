@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { randomBytes, randomUUID, createHash } from 'node:crypto';
+import { randomInt, randomBytes, randomUUID, createHash } from 'node:crypto';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { resolve, relative, extname, isAbsolute } from 'node:path';
 import type { Store } from '../../../packages/storage/src/store.ts';
@@ -293,7 +293,25 @@ export async function startService(options: ServiceOptions) {
     catch { throw new HttpError(404, '화면 빌드가 없습니다. npm run build를 먼저 실행하세요.'); }
   }
   store.recover();
-  await new Promise<void>((resolvePromise, reject) => { server.once('error', reject); server.listen(options.port ?? 4317, '127.0.0.1', resolvePromise); });
+  // On some Windows hosts the OS assigns port 0 a low port rejected by fetch.
+  // Bind directly in the dynamic range so another process cannot race a probe.
+  const requested=options.port??4317;
+  for(let attempt=0;;attempt++){
+    const port=requested===0?randomInt(49152,65536):requested;
+    try{
+      await new Promise<void>((resolveListen,reject)=>{
+        const ready=()=>{server.off('error',failed);resolveListen();};
+        const failed=(error:Error)=>{server.off('listening',ready);reject(error);};
+        server.once('error',failed);
+        server.once('listening',ready);
+        server.listen(port,'127.0.0.1');
+      });
+      break;
+    }catch(error){
+      const code=(error as NodeJS.ErrnoException).code;
+      if(requested!==0||attempt>=31||(code!=='EADDRINUSE'&&code!=='EACCES'))throw error;
+    }
+  }
   const address = server.address();
   if (!address || typeof address === 'string') throw new Error('No TCP address.');
   origin = `http://127.0.0.1:${address.port}`;
