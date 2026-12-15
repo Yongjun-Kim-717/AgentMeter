@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "source": "children",
+  "comparisons": [
+    {
+      "threadId": "thread-1",
+      "fingerprint": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+      "sessionFingerprint": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+      "parentThreadId": null,
+      "forkedFromId": null,
+      "canAcceptDirectInput": true,
+      "evidence": "thread/start",
+      "finalStatus": {
+        "type": "idle"
+      },
+      "parentMatchesRoot": null,
+      "reports": 6,
+      "reportsBeforeCompletion": 6,
+      "firstObservedBaseline": 0,
+      "lastCumulative": 128990,
+      "cumulativeDelta": 128990,
+      "reportedHookTotal": 128990,
+      "unknownHookRequests": 0,
+      "matchesWithoutBaseline": true,
+      "matchesAfterBaseline": true,
+      "note": "First observed baseline may include missed earlier requests; this is evidence, not an inferred production baseline."
+    },
+    {
+      "threadId": "thread-2",
+      "fingerprint": "cd8cdd0399dc6c3ac7d88744530c5278c0a06f8bfd178ae0631023461d113a42",
+      "evidence": "subAgentActivity.started",
+      "liveNotificationsObserved": true,
+      "sessionFingerprint": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+      "parentThreadId": "thread-1",
+      "forkedFromId": null,
+      "canAcceptDirectInput": false,
+      "parentMatchesRoot": true,
+      "metadataRead": "succeeded",
+      "finalStatus": {
+        "type": "idle"
+      },
+      "reports": 2,
+      "reportsBeforeCompletion": 2,
+      "firstObservedBaseline": 0,
+      "lastCumulative": 41980,
+      "cumulativeDelta": 41980,
+      "reportedHookTotal": 41980,
+      "unknownHookRequests": 0,
+      "matchesWithoutBaseline": true,
+      "matchesAfterBaseline": true,
+      "note": "First observed baseline may include missed earlier requests; this is evidence, not an inferred production baseline."
+    }
+  ],
+  "unmatchedActors": [],
+  "ledger": {
+    "schemaVersion": 1,
+    "scope": "reported-hook-requests",
+    "unkeyedEvents": 0,
+    "sessions": {
+      "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46": {
+        "requests": 8,
+        "knownRequests": 8,
+        "unknownRequests": 0,
+        "conflicts": 0,
+        "knownTotals": {
+          "input_tokens": 170585,
+          "cached_input_tokens": 166656,
+          "output_tokens": 385,
+          "reasoning_output_tokens": 10,
+          "total_tokens": 170970
+        },
+        "missingCounters": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "actors": {
+      "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46": {
+        "requests": 6,
+        "knownRequests": 6,
+        "unknownRequests": 0,
+        "conflicts": 0,
+        "knownTotals": {
+          "input_tokens": 128673,
+          "cached_input_tokens": 126080,
+          "output_tokens": 317,
+          "reasoning_output_tokens": 10,
+          "total_tokens": 128990
+        },
+        "missingCounters": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "cd8cdd0399dc6c3ac7d88744530c5278c0a06f8bfd178ae0631023461d113a42": {
+        "requests": 2,
+        "knownRequests": 2,
+        "unknownRequests": 0,
+        "conflicts": 0,
+        "knownTotals": {
+          "input_tokens": 41912,
+          "cached_input_tokens": 40576,
+          "output_tokens": 68,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 41980
+        },
+        "missingCounters": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "requests": [
+      {
+        "session": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+        "agent": null,
+        "turn": "2fb590b6e668ce9d537d868f39da6c44bd52acd92129e3a9bfd8efc78469cad9",
+        "request": "f3304f2ebfca85fc32ad9cafd0e51cac49b362c43df2413194324bdd871fead6",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21131,
+          "cached_input_tokens": 20992,
+          "output_tokens": 108,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21239
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+        "agent": null,
+        "turn": "2fb590b6e668ce9d537d868f39da6c44bd52acd92129e3a9bfd8efc78469cad9",
+        "request": "a710255d3555888b00049daea8766824e1398971f1244f0f30ab51e819eb20c1",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21324,
+          "cached_input_tokens": 21120,
+          "output_tokens": 57,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21381
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+        "agent": null,
+        "turn": "2fb590b6e668ce9d537d868f39da6c44bd52acd92129e3a9bfd8efc78469cad9",
+        "request": "85ca4a5087173427909061dceee60e4710c3e5d804f23aae6de7cb5b60fed551",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21439,
+          "cached_input_tokens": 21248,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21454
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+        "agent": null,
+        "turn": "2fb590b6e668ce9d537d868f39da6c44bd52acd92129e3a9bfd8efc78469cad9",
+        "request": "adb1364453f4ce6427f695e4e73b7d3c88b55ca47a77f892a02081a8cc5be525",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21482,
+          "cached_input_tokens": 20096,
+          "output_tokens": 103,
+          "reasoning_output_tokens": 10,
+          "total_tokens": 21585
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+        "agent": null,
+        "turn": "2fb590b6e668ce9d537d868f39da6c44bd52acd92129e3a9bfd8efc78469cad9",
+        "request": "73f91231c82c04720a8b52b017e20b1cc093758e8ae820423ec3e508cb93c4bb",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21607,
+          "cached_input_tokens": 21248,
+          "output_tokens": 21,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21628
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+        "agent": "cd8cdd0399dc6c3ac7d88744530c5278c0a06f8bfd178ae0631023461d113a42",
+        "turn": "d88c706326c8f15c1f65a0f315c32a677d36c1c1d5ca943d195022c99836b51b",
+        "request": "e9c62743cdf659259e51712819049e9105b2e230767a14b2e9afaa9e13398636",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 20912,
+          "cached_input_tokens": 19840,
+          "output_tokens": 63,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 20975
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+        "agent": "cd8cdd0399dc6c3ac7d88744530c5278c0a06f8bfd178ae0631023461d113a42",
+        "turn": "d88c706326c8f15c1f65a0f315c32a677d36c1c1d5ca943d195022c99836b51b",
+        "request": "3f098e01bc4dbeb7168984b434141f6d6b9fa8c15900058e9e7a26ed4263818d",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21000,
+          "cached_input_tokens": 20736,
+          "output_tokens": 5,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21005
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "d9b894b168e44947bc03f1dadf1f1dfe3337c3e96562a392a30a40360556ca46",
+        "agent": null,
+        "turn": "2fb590b6e668ce9d537d868f39da6c44bd52acd92129e3a9bfd8efc78469cad9",
+        "request": "8b50de574aa5abab71e8f059643f6234fdbc3af358f4cae5cd6031daab1aca1f",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21690,
+          "cached_input_tokens": 21376,
+          "output_tokens": 13,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21703
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      }
+    ],
+    "limitations": [
+      "Known totals exclude unknown/conflicting values; missing is not zero.",
+      "Cache is a subset of input, reasoning is a subset of output.",
+      "Request ID distinguishes observed requests; retry attempt identity is not established."
+    ]
+  }
+}

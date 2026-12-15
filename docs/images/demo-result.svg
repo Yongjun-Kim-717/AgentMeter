@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="476" viewBox="0 0 1100 476" role="img" aria-labelledby="title desc">
+<title id="title">관측 대시보드 구현 · 예시 실행 결과</title>
+<desc id="desc">작업 에이전트 14,000 토큰 70%, 메인 6,000 토큰 30%. 최근 5분 명령 실행 실패 3회. 내부 검토 1,000 토큰은 별도.</desc>
+<rect width="1100" height="476" fill="#f1f5f8" rx="20"/>
+<g font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" fill="#172f43">
+<path d="M0 20Q0 0 20 0H1080Q1100 0 1100 20V76H0Z" fill="#142c42"/>
+<g fill="#56d5bd"><rect x="32" y="37" width="7" height="14" rx="2"/><rect x="43" y="27" width="7" height="24" rx="2"/><rect x="54" y="20" width="7" height="31" rx="2"/></g>
+<text x="76" y="49" fill="white" font-weight="bold" font-size="28">AgentMeter</text>
+<text x="1060" y="47" text-anchor="end" fill="#bcdfeb" font-size="18">예시 실행 결과  /  관측 대시보드 구현</text>
+<rect x="30" y="100" width="1040" height="239" rx="14" fill="white"/>
+<text x="58" y="141" font-size="18" fill="#516979">요청 사용량</text>
+<text x="58" y="191" font-size="40" font-weight="bold">20,000 <tspan font-size="18">토큰</tspan></text>
+<text x="1040" y="143" text-anchor="end" font-size="18" fill="#516979">참고 예산 22,000 토큰</text>
+<text x="1040" y="188" font-size="32" text-anchor="end" font-weight="bold" fill="#ab591b">90.9%</text>
+<rect x="58" y="218" width="982" height="30" rx="6" fill="#4565aa"/><path d="M64 218H744V248H64Q58 248 58 242V224Q58 218 64 218" fill="#087d73"/>
+<path d="M745 218V248" stroke="white" stroke-width="4"/>
+<circle cx="67" cy="289" r="8" fill="#087d73"/><text x="86" y="296" font-size="20">작업 에이전트　14,000 토큰　<tspan font-weight="bold">70%</tspan></text>
+<circle cx="766" cy="289" r="8" fill="#4565aa"/><text x="785" y="296" font-size="20">메인　6,000 토큰　<tspan font-weight="bold">30%</tspan></text>
+<rect x="30" y="355" width="1040" height="65" rx="12" fill="#fff3dd"/><text x="58" y="395" font-size="19" fill="#934e15" font-weight="bold">최근 5분  ·  명령 실행 실패 3회</text>
+<text x="1038" y="395" text-anchor="end" font-size="18" fill="#744b21">작업 에이전트의 1분 최대 증가량  +12,000 토큰</text>
+<text x="36" y="454" font-size="16" fill="#52697b">내부 검토 1,000 토큰은 별도 집계합니다. 막대는 확인된 토큰의 비중을 나타냅니다.</text></g></svg>

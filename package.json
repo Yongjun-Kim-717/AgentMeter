@@ -1,0 +1,49 @@
+{
+  "name": "agentmeter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p apps/web/tsconfig.json",
+    "build": "vite build apps/web",
+    "start": "node scripts/start.mjs",
+    "demo": "npm run build && node scripts/serve-observation-demo.ts --run",
+    "dev": "npm run build && node --watch apps/service/src/main.ts",
+    "test": "node --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test",
+    "doctor": "node scripts/doctor-observation.mjs",
+    "inspect:control": "node scripts/inspect-desktop-control.ts",
+    "spike:connect": "node scripts/connect.ts",
+    "spike:usage": "node scripts/usage.ts",
+    "spike:preflight": "node scripts/preflight.ts",
+    "protocol:snapshot": "node scripts/snapshot-protocol.ts",
+    "spike:replay": "node scripts/replay.ts",
+    "spike:prepare-hooks": "node scripts/prepare-hooks.ts",
+    "spike:children": "node scripts/children.ts",
+    "spike:control": "node scripts/children.ts --control",
+    "spike:ledger": "node scripts/ledger.ts",
+    "spike:compare": "node scripts/compare-evidence.ts",
+    "spike:boundary": "node scripts/check-boundary.ts",
+    "spike:runtime": "node scripts/probe-runtime.ts",
+    "setup": "node scripts/setup.mjs",
+    "doctor:legacy": "node scripts/doctor.ts",
+    "package:source": "node scripts/package-source.mjs",
+    "verify:install": "node scripts/verify-install.ts",
+    "verify:stability": "node scripts/verify-soak.ts"
+  },
+  "devDependencies": {
+    "@openai/codex": "0.171.0",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

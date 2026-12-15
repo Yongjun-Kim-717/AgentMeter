@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-22T10:17:04.364Z",
+  "mode": "control",
+  "limits": {
+    "milliseconds": 180000,
+    "usageNotifications": 10,
+    "children": 1
+  },
+  "result": "not-passed",
+  "preflight": {
+    "windowsSandbox": "ready",
+    "readOnlyCommand": {
+      "exitCode": 0,
+      "expectedOutput": true,
+      "errorCode": null,
+      "failureReason": null
+    },
+    "ready": true
+  },
+  "model": "gpt-6-astra",
+  "reasoningEffort": "high",
+  "sandbox": {
+    "type": "readOnly",
+    "networkAccess": false
+  },
+  "observedRootTerminal": true,
+  "answerMatchesFixture": false,
+  "fixtureUnchanged": true,
+  "usageReports": 5,
+  "stopReason": "shutdown",
+  "closed": true,
+  "threads": [
+    {
+      "threadId": "thread-1",
+      "fingerprint": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+      "sessionFingerprint": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+      "parentThreadId": null,
+      "forkedFromId": null,
+      "canAcceptDirectInput": true,
+      "evidence": "thread/start",
+      "finalStatus": {
+        "type": "idle"
+      },
+      "parentMatchesRoot": null
+    },
+    {
+      "threadId": "thread-2",
+      "fingerprint": "7c45136face7f89b788bbb0a245fdd95f9c76d043bd0eea537b2d02840d1ef6a",
+      "evidence": "subAgentActivity.started",
+      "subscription": "failed",
+      "errorCode": -32600,
+      "sessionFingerprint": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+      "parentThreadId": "thread-1",
+      "forkedFromId": null,
+      "canAcceptDirectInput": false,
+      "finalStatus": {
+        "type": "idle"
+      },
+      "parentMatchesRoot": true
+    }
+  ],
+  "controls": [
+    {
+      "operation": "steer",
+      "staleTurn": true,
+      "threadId": "thread-2",
+      "turnId": "turn-2",
+      "sentAt": "2026-11-22T10:17:36.009Z",
+      "acknowledged": false,
+      "errorCode": -32600,
+      "responseAt": "2026-11-22T10:17:36.011Z"
+    },
+    {
+      "operation": "steer",
+      "staleTurn": false,
+      "threadId": "thread-2",
+      "turnId": "turn-2",
+      "sentAt": "2026-11-22T10:17:36.011Z",
+      "acknowledged": false,
+      "errorCode": -32600,
+      "responseAt": "2026-11-22T10:17:36.011Z"
+    },
+    {
+      "operation": "interrupt",
+      "reason": "explicit-control-test",
+      "threadId": "thread-2",
+      "turnId": "turn-2",
+      "sentAt": "2026-11-22T10:17:36.011Z",
+      "acknowledged": true,
+      "responseAt": "2026-11-22T10:17:36.121Z"
+    },
+    {
+      "operation": "terminal-observation",
+      "threadId": "thread-2",
+      "turnId": "turn-2",
+      "status": "interrupted",
+      "observedAt": "2026-11-22T10:17:36.121Z"
+    },
+    {
+      "operation": "steer",
+      "staleTurn": true,
+      "threadId": "thread-1",
+      "turnId": "turn-1",
+      "sentAt": "2026-11-22T10:17:36.121Z",
+      "acknowledged": false,
+      "errorCode": -32600,
+      "responseAt": "2026-11-22T10:17:36.123Z"
+    },
+    {
+      "operation": "steer",
+      "staleTurn": false,
+      "threadId": "thread-1",
+      "turnId": "turn-1",
+      "sentAt": "2026-11-22T10:17:36.123Z",
+      "acknowledged": true,
+      "responseAt": "2026-11-22T10:17:36.125Z"
+    },
+    {
+      "operation": "interrupt",
+      "reason": "explicit-control-test",
+      "threadId": "thread-1",
+      "turnId": "turn-1",
+      "sentAt": "2026-11-22T10:17:36.125Z",
+      "acknowledged": true,
+      "responseAt": "2026-11-22T10:17:36.220Z"
+    },
+    {
+      "operation": "terminal-observation",
+      "threadId": "thread-1",
+      "turnId": "turn-1",
+      "status": "interrupted",
+      "observedAt": "2026-11-22T10:17:36.220Z"
+    }
+  ],
+  "hookCounts": {
+    "PreModelRequest": 6,
+    "PostModelRequest": 5,
+    "SubagentStart": 1,
+    "SubagentStop": 0
+  }
+}

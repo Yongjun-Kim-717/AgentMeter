@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "source": "control",
+  "comparisons": [
+    {
+      "threadId": "thread-1",
+      "fingerprint": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+      "sessionFingerprint": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+      "parentThreadId": null,
+      "forkedFromId": null,
+      "canAcceptDirectInput": true,
+      "evidence": "thread/start",
+      "finalStatus": {
+        "type": "idle"
+      },
+      "parentMatchesRoot": null,
+      "reports": 5,
+      "reportsBeforeCompletion": 5,
+      "firstObservedBaseline": 0,
+      "lastCumulative": 107867,
+      "cumulativeDelta": 107867,
+      "reportedHookTotal": 107867,
+      "unknownHookRequests": 0,
+      "matchesWithoutBaseline": true,
+      "matchesAfterBaseline": true,
+      "note": "First observed baseline may include missed earlier requests; this is evidence, not an inferred production baseline."
+    },
+    {
+      "threadId": "thread-2",
+      "fingerprint": "7c45136face7f89b788bbb0a245fdd95f9c76d043bd0eea537b2d02840d1ef6a",
+      "evidence": "subAgentActivity.started",
+      "subscription": "failed",
+      "errorCode": -32600,
+      "sessionFingerprint": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+      "parentThreadId": "thread-1",
+      "forkedFromId": null,
+      "canAcceptDirectInput": false,
+      "finalStatus": {
+        "type": "idle"
+      },
+      "parentMatchesRoot": true,
+      "reports": 0,
+      "reportsBeforeCompletion": 0,
+      "firstObservedBaseline": null,
+      "lastCumulative": null,
+      "cumulativeDelta": null,
+      "reportedHookTotal": null,
+      "unknownHookRequests": 1,
+      "matchesWithoutBaseline": false,
+      "matchesAfterBaseline": false,
+      "note": "First observed baseline may include missed earlier requests; this is evidence, not an inferred production baseline."
+    }
+  ],
+  "unmatchedActors": [],
+  "ledger": {
+    "schemaVersion": 1,
+    "scope": "reported-hook-requests",
+    "unkeyedEvents": 0,
+    "sessions": {
+      "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e": {
+        "requests": 6,
+        "knownRequests": 5,
+        "unknownRequests": 1,
+        "conflicts": 0,
+        "knownTotals": {
+          "input_tokens": 107444,
+          "cached_input_tokens": 103936,
+          "output_tokens": 423,
+          "reasoning_output_tokens": 18,
+          "total_tokens": 107867
+        },
+        "missingCounters": {
+          "input_tokens": 1,
+          "cached_input_tokens": 1,
+          "output_tokens": 1,
+          "reasoning_output_tokens": 1,
+          "total_tokens": 1
+        }
+      }
+    },
+    "actors": {
+      "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e": {
+        "requests": 5,
+        "knownRequests": 5,
+        "unknownRequests": 0,
+        "conflicts": 0,
+        "knownTotals": {
+          "input_tokens": 107444,
+          "cached_input_tokens": 103936,
+          "output_tokens": 423,
+          "reasoning_output_tokens": 18,
+          "total_tokens": 107867
+        },
+        "missingCounters": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "7c45136face7f89b788bbb0a245fdd95f9c76d043bd0eea537b2d02840d1ef6a": {
+        "requests": 1,
+        "knownRequests": 0,
+        "unknownRequests": 1,
+        "conflicts": 0,
+        "knownTotals": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        },
+        "missingCounters": {
+          "input_tokens": 1,
+          "cached_input_tokens": 1,
+          "output_tokens": 1,
+          "reasoning_output_tokens": 1,
+          "total_tokens": 1
+        }
+      }
+    },
+    "requests": [
+      {
+        "session": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+        "agent": null,
+        "turn": "1ad210cbc3106a21ffd1a4a693b4ad0c8fd172e5a2923fcc9354d52adcfe3030",
+        "request": "d0d3ae40f245f3cdb7088d3151f6161b0abe1f697a74da4824168f4fc5491d7e",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21158,
+          "cached_input_tokens": 20096,
+          "output_tokens": 157,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21315
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+        "agent": null,
+        "turn": "1ad210cbc3106a21ffd1a4a693b4ad0c8fd172e5a2923fcc9354d52adcfe3030",
+        "request": "fd33f97fa866d66f8e839937e41a09ac2aae081232285bfbdce14eab1ea9933d",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21410,
+          "cached_input_tokens": 20096,
+          "output_tokens": 57,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21467
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+        "agent": null,
+        "turn": "1ad210cbc3106a21ffd1a4a693b4ad0c8fd172e5a2923fcc9354d52adcfe3030",
+        "request": "912c9d4d9ceda560fc909f403f608910a1c121c149648568d66146a5e44acd07",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21525,
+          "cached_input_tokens": 21248,
+          "output_tokens": 35,
+          "reasoning_output_tokens": 18,
+          "total_tokens": 21560
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+        "agent": null,
+        "turn": "1ad210cbc3106a21ffd1a4a693b4ad0c8fd172e5a2923fcc9354d52adcfe3030",
+        "request": "25598715e003f933bf57b410cfb3606053654d6e87037db41299723e87f8d37a",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21588,
+          "cached_input_tokens": 21120,
+          "output_tokens": 153,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21741
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+        "agent": null,
+        "turn": "1ad210cbc3106a21ffd1a4a693b4ad0c8fd172e5a2923fcc9354d52adcfe3030",
+        "request": "7e4d29ebcc6d478bcfdce5c1b5c9352c2143c2c783caf2fdbd7ca1f0da1dd657",
+        "preSeen": true,
+        "postSeen": true,
+        "status": "completed",
+        "usage": {
+          "input_tokens": 21763,
+          "cached_input_tokens": 21376,
+          "output_tokens": 21,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21784
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      },
+      {
+        "session": "f630837918e29650e0b6714784bcbdb00118e3a45066b15a4571a27ecc4ffe8e",
+        "agent": "7c45136face7f89b788bbb0a245fdd95f9c76d043bd0eea537b2d02840d1ef6a",
+        "turn": "6af5ef8c403557d18410cd9c835fb09ed0a63a6b9c755cf74a1206b599791375",
+        "request": "8f9c2749052d36ea9c3ee1b81c907fce7da524eaf2bdaea2a4b370292864c49d",
+        "preSeen": true,
+        "postSeen": false,
+        "status": null,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "total_tokens": null
+        },
+        "conflict": false,
+        "duplicatePosts": 0
+      }
+    ],
+    "limitations": [
+      "Known totals exclude unknown/conflicting values; missing is not zero.",
+      "Cache is a subset of input, reasoning is a subset of output.",
+      "Request ID distinguishes observed requests; retry attempt identity is not established."
+    ]
+  }
+}

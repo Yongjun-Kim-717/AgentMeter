@@ -1,0 +1,15 @@
+import { mkdirSync,readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const dirty=execFileSync('git',['status','--porcelain','--untracked-files=normal'],{cwd:root,encoding:'utf8'});
+if(dirty.trim())throw Error('소스 ZIP은 커밋한 깨끗한 작업 트리에서 만드세요.');
+const files=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
+const forbidden=files.filter(p=>/(^|\/)(data|output|node_modules|dist|\.codex|\.aws)(\/|$)|(^|\/)agentmeter\.local\.json$|\.sqlite(?:-wal|-shm)?$|(^|\/)\.env(?:\.|$)/u.test(p)&&p!=='.env.example');
+if(forbidden.length)throw Error('개인/실행 파일이 추적되고 있습니다: '+forbidden.join(', '));
+const version=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8')).version;
+mkdirSync(resolve(root,'output/releases'),{recursive:true});
+const output=resolve(root,`output/releases/AgentMeter-${version}-source.zip`);
+execFileSync('git',['archive','--format=zip','--prefix=AgentMeter/','--output',output,'HEAD'],{cwd:root});
+console.log(output);

@@ -1,0 +1,48 @@
+import { apiFetch } from './api-client.ts';
+import { useEffect,useState } from 'react';
+import type { UsageReport, UsagePeriod, RunView, TaskCategory } from '../../../packages/contracts/src/index.ts';
+import { Modal } from './modal.tsx';
+import { TaskExplorer } from './task-explorer.tsx';
+import { manage } from './project-manager.tsx';
+import { WorkBoard } from './work-board.tsx';
+export const categoryLabels:Record<TaskCategory,string>={planning:'기획·설계',implementation:'기능 구현',debugging:'오류 수정',review:'코드 검토',research:'자료 조사·설명',other:'기타·미분류'};
+export const format=(n:number|null|undefined)=>n==null?'—':n.toLocaleString('ko-KR',{maximumFractionDigits:1});
+const pct=(n:number|null)=>n===null?'—':`${n>0&&n<.1?'< 0.1':n.toFixed(1)}%`;
+const date=(s:string)=>new Date(s).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+export const statusLabel=(s:string)=>({running:'진행 중',completed:'턴 완료',interrupted:'중단 기록',starting:'기록 대기','needs-attention':'확인 필요',failed:'실패',disconnected:'연결 종료'}[s]??s);
+type Panel='details'|'share'|'comparison'|'request'|'history'|null;
+export function UsageDashboard({run,cursor,taskId,onTask,onNavigate}:{run:RunView;cursor:number;taskId:string;onTask:(id:string)=>void;onNavigate:(runId:string,taskId:string)=>void}){
+  const [period,setPeriod]=useState<UsagePeriod>('7d'),[reviews,setReviews]=useState(false),[panel,setPanel]=useState<Panel>(null),[data,setData]=useState<UsageReport|null>(null),[error,setError]=useState(''),[revision,setRevision]=useState(0),[busy,setBusy]=useState(false),[saving,setSaving]=useState(false);
+  useEffect(()=>{const controller=new AbortController();setBusy(true);const q=new URLSearchParams({run:run.id,period,reviews:reviews?'1':'0'});if(taskId)q.set('task',taskId);
+    void apiFetch(`/api/usage?${q}`,{signal:controller.signal}).then(async r=>{if(!r.ok)throw new Error('사용량을 불러오지 못했습니다. 다시 시도하세요.');return r.json() as Promise<UsageReport>;}).then(value=>{if(!controller.signal.aborted){setData(value);setError('');}}).catch(e=>{if(!controller.signal.aborted)setError(e instanceof Error?e.message:'조회 실패');}).finally(()=>{if(!controller.signal.aborted)setBusy(false);});return()=>controller.abort();
+  },[run.id,cursor,period,reviews,taskId,revision]);
+  const fresh=data&&data.period===period&&data.includeReviews===reviews&&(!taskId||data.selected?.id===taskId),report=fresh?data:null,task=report?.selected;
+  const periodLabel=period==='today'?'오늘':period==='7d'?'최근 7일':'최근 30일';
+  const saveCategory=async(category:string)=>{if(!task)return;setSaving(true);try{await manage(`/api/runs/${run.id}/tasks/${task.id}/category`,{category});setRevision(n=>n+1);}catch(e){setError(e instanceof Error?e.message:'분류 저장 실패');}finally{setSaving(false);}};
+  return <section className="usage-home" aria-label="요청 사용량 요약" aria-busy={busy}>
+    <div className="overview-toolbar"><label>살펴볼 요청<select aria-label="살펴볼 사용자 요청" value={taskId} onChange={e=>{onTask(e.target.value);setPanel(null);}}><option value="">가장 최근 요청</option>{data?.tasks.map((t,i)=><option value={t.id} key={t.id}>{data.tasks.length-i}. {t.title}</option>)}</select></label><label>비중을 볼 기간<select aria-label="사용량 기간" value={period} onChange={e=>setPeriod(e.target.value as UsagePeriod)}><option value="today">오늘</option><option value="7d">최근 7일</option><option value="30d">최근 30일</option></select></label></div>
+    {error&&<p role="alert" className="banner error">{error}<button onClick={()=>setRevision(n=>n+1)}>다시 시도</button></p>}
+    {!task?<p className="empty-table">{busy?'요청의 사용량을 계산하고 있습니다.':'이 세션에서 요청별 기록을 아직 확인하지 못했습니다.'}</p>:<>
+      <div className="current-request"><span className={`status ${task.status}`}>{statusLabel(task.status)}</span><h2>{task.title}</h2><p>{date(task.at)} · {categoryLabels[task.category]}{task.categorySource==='automatic'?' (자동 분류)':''}</p></div>
+      <WorkBoard live={false} key={task.id} runId={run.id} taskId={task.id} cursor={cursor} comparison={reviews?{...report!.comparison,reason:'메인 화면 비교는 내부 승인 검토 제외 기준에서 제공합니다.',ratio:null}:report!.comparison} onHistory={()=>setPanel('history')}/>
+      <p className="scope-line">등록 프로젝트 {report!.coverage.projects}개에서 관측한 기록 · 메인은 메인·작업 에이전트 기준, 내부 검토는 별도 표시 · 계정 전체 사용량이나 요금이 아닙니다.</p>
+      <div className="detail-entry"><button className="secondary" onClick={()=>setPanel('request')}>요청·작업 분담 원문</button><button className="secondary" onClick={()=>setPanel('details')}>입력·출력 사용 내역</button><button className="secondary" onClick={()=>setPanel('share')}>{periodLabel} 내 비중 {pct(report!.share.overall)}</button><button className="secondary" onClick={()=>setPanel('comparison')}>유형 비교 · {report!.comparison.ratio===null?'근거 부족':`${report!.comparison.ratio.toFixed(1)}배`}</button></div>
+    </>}
+    {panel&&data?.selected&&<Modal title={panel==='request'||panel==='history'?'요청 상세':'사용량 해석'} onClose={()=>setPanel(null)}>
+      {!report||!task?<p role="status">선택한 기준으로 다시 계산하고 있습니다.</p>:panel==='request'||panel==='history'?<TaskExplorer runId={run.id} cursor={cursor} initialTaskId={task.id} initialSection={panel==='history'?'history':'request'}/>:<>
+        <nav className="detail-tabs" aria-label="사용량 상세 보기">{(['details','share','comparison'] as const).map(p=><button key={p} aria-current={panel===p?'page':undefined} onClick={()=>setPanel(p)}>{p==='details'?'사용 내역':p==='share'?'내 사용량 비중':'유사 작업 비교'}</button>)}</nav>
+        <label className="review-setting"><input type="checkbox" checked={reviews} onChange={e=>setReviews(e.target.checked)}/> 내부 승인 검토 포함 <small>요청·전체·비교 표본에 동일하게 적용</small></label>
+        {panel==='details'&&<><h3>무엇에 사용했나요?</h3><p>이 요청의 전체 기록입니다. 입력과 출력만 합산하며 캐시 입력은 입력에 포함됩니다.</p><dl className="metric-breakdown">{[['메인 에이전트',report.breakdown.main],['작업 에이전트',report.breakdown.worker],['내부 승인 검토 (별도)',report.breakdown.review],['입력 토큰',report.breakdown.input],['캐시 입력 (입력의 일부)',report.breakdown.cached],['출력 토큰',report.breakdown.output]].map(([label,value])=><div key={String(label)}><dt>{label}</dt><dd>{format(value as number|null)}</dd></div>)}</dl><p>사용자 입력 {report.breakdown.prompts}개 · 사용량 보고 {report.breakdown.reports}회. 보고 횟수는 모델 호출 횟수가 아닙니다.</p><h3>증가량이 컸던 보고 시점</h3><ul className="usage-spikes">{report.breakdown.spikes.map((p,i)=><li key={`${p.at}-${i}`}>{date(p.at)} <strong>{format(p.tokens)} 토큰</strong></li>)}</ul><p className="task-note">기록으로 확인한 사용 내역입니다. 반복 입력·재시도 등이 낭비였다고 단정하지 않습니다. 시점별 활동은 요청 상세에서 확인하세요.</p></>}
+        {panel==='share'&&<><h3>{periodLabel}, 내 관측 사용량 중 얼마나 차지했나요?</h3><p>{date(report.from)}부터 {date(report.to)}까지 · Asia/Seoul</p><div className="share-summary"><strong>관측 합계 {format(report.total)} 토큰</strong><span>이 요청 {pct(report.share.overall)}</span><span>해당 프로젝트 안에서 {pct(report.share.project)}</span><span>해당 세션 안에서 {pct(report.share.session)}</span></div><ShareRows title="프로젝트별" rows={report.projects}/><ShareRows title="세션별" rows={report.sessions} onChoose={id=>{setPanel(null);onNavigate(id,'');}}/><details className="coverage-details"><summary>집계 범위와 누락 확인</summary><p>등록된 {report.coverage.projects}개 프로젝트, {report.coverage.sessions}개 세션의 저장된 기록입니다. 일시정지 프로젝트와 보관 세션의 기존 기록도 포함합니다.</p><p>기간 내 미확인 사용량 보고 {report.coverage.unknownReports}회 · 요청 귀속 미확인 {format(report.coverage.unattributedTokens)} 토큰. 귀속이 불명확해도 확인된 사용량은 전체 분모에 포함합니다.</p><p>최초 사용량 기록: {report.coverage.oldestReport?date(report.coverage.oldestReport):'없음'}. 첫 보고 이전의 사용 시각은 복원하지 못하므로 보고가 저장된 시각에 증가분을 배정합니다. 연결하지 않은 프로젝트·원격 실행·다른 계정의 사용량은 포함하지 않습니다.</p></details></>}
+        {panel==='comparison'&&<><h3>비슷한 유형의 작업과 비교</h3><label className="category-setting">이 요청의 작업 유형<select aria-label="작업 유형" disabled={saving} value={task.categorySource==='manual'?task.category:'auto'} onChange={e=>void saveCategory(e.target.value)}><option value="auto">{task.categorySource === 'manual' ? '자동 분류로 되돌리기' : <>자동 분류 · {categoryLabels[task.category]}</>}</option>{Object.entries(categoryLabels).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><p className="task-note">자동 분류는 첫 요청의 단어를 이용한 제안입니다. 복합 요청은 미분류로 남기며 사용자가 수정할 수 있습니다.</p>
+          {report.comparison.reason?<p className="comparison-empty">{report.comparison.reason}</p>:<div className="comparison-summary"><strong>중앙값의 {report.comparison.ratio===null?'—':report.comparison.ratio.toFixed(1)}배</strong><p>완료 작업 {report.comparison.count}건 중 {pct(report.comparison.percentile)}보다 많이 사용했습니다.</p><p>중앙값 {format(report.comparison.median)} · 가운데 50% 범위 {format(report.comparison.q1)}–{format(report.comparison.q3)} 토큰</p></div>}
+          <p className="comparison-caution">작업 유형만 맞춘 참고 비교입니다. 모델·난이도·작업 규모는 보정하지 않았으므로 효율 등급이나 낭비 판정으로 사용하지 않습니다.{report.comparison.provisional?' 현재 요청은 아직 완료되지 않아 수치가 더 늘어날 수 있습니다.':''}</p>
+          <p>최근 90일에 시작한 동일 유형의 완료 요청 중 사용량이 확인된 표본입니다. 현재 요청·중단·진행 중·미확인 사용량·미분류는 제외합니다.</p>
+          <div className="peer-list">{report.comparison.peers.map(p=><button key={`${p.runId}-${p.id}`} onClick={()=>{setPanel(null);onNavigate(p.runId,p.id);}}><span>{p.title}<small>{date(p.at)} · {p.categorySource==='manual'?'사용자 분류':'자동 분류'}</small></span><strong>{format(p.tokens)}</strong></button>)}</div>
+        </>}
+      </>}
+    </Modal>}
+  </section>;
+}
+function ShareRows({title,rows,onChoose}:{title:string;rows:UsageReport['projects'];onChoose?:(id:string)=>void}){return <section className="share-rows"><h3>{title}</h3>{rows.map(r=><div key={r.id}><div>{onChoose?<button onClick={()=>onChoose(r.id)}>{r.name}</button>:<span>{r.name}</span>}<strong>{format(r.tokens)} · {pct(r.percent)}</strong></div><meter min={0} max={100} value={r.percent??0} aria-label={`${r.name} 사용량 비중`}/></div>)}</section>;}
+
