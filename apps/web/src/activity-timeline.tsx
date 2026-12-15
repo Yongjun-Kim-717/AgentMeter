@@ -25,14 +25,20 @@ export function ActivityTimeline({data,runId,focusAgent}:{data:WorkProgress;runI
     finally{setLoading(false);}
   };
   const latest=view?.recent.to===data.recent.to;
+  const evidence=view?.signals.find(s=>s.failure&&s.failure.agentId===agent)?.failure;
   return <>
-    <button className="activity-entry" onClick={()=>{setView(data);setAgent(focusAgent??'');setError('');}}>
-      <span>{focusAgent?<strong>실패한 에이전트의 최근 10분</strong>:<><small>최근 10분 · 가장 많이 증가한 1분</small>
+    <button className={focusAgent?"secondary focus-timeline":"activity-entry"} onClick={()=>{setView(data);setAgent(focusAgent??'');setError('');}}>
+      {focusAgent?'실패 시점 보기 →':<><span><small>최근 10분 · 가장 많이 증가한 1분</small>
         <strong>{peak?who(data,peak.agentId)+'  +'+count(peak.tokens)+' 토큰'+(peak.unknown?' (부분합)':''):'확인된 증가량 없음'}</strong>
-        {peak&&<small>{time(peak.from)} – {time(peak.to)} · {peak.labels.join(' · ')||'같은 구간에 활동 기록 없음'}</small>}</>}
-      </span><span>활동 타임라인 보기 →</span>
+        {peak&&<small>{time(peak.from)} – {time(peak.to)} · {peak.labels.join(' · ')||'같은 구간에 활동 기록 없음'}</small>}
+      </span><span>활동 타임라인 보기 →</span></>}
     </button>
     {view&&<Modal title="활동과 토큰 증가 타임라인" onClose={()=>setView(null)}>
+      {evidence&&<div className="failure-flow">
+        <strong>{who(view,agent)} · {evidence.label} {evidence.count}회</strong>
+        <p>같은 도구의 마지막 실패 {time(evidence.lastFailureAt)} → {evidence.successAt?'이후 성공 기록 '+time(evidence.successAt):'이후 성공 기록 미확인'}</p>
+        <small>종료 코드 0을 성공으로 표시합니다. 같은 명령인지, 문제가 해결됐는지는 Codex에서 확인하세요.</small>
+      </div>}
       <div className="time-controls">
         <select aria-label="타임라인 에이전트" value={agent} onChange={e=>setAgent(e.target.value)}>
           <option value="">메인과 작업 에이전트</option>

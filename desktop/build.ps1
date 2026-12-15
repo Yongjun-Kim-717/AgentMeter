@@ -49,7 +49,7 @@ $common = @('/nologo','/target:winexe','/platform:x64','/codepage:65001','/optim
 & $csc @common "/out:$app\AgentMeter.exe" "/reference:$app\Microsoft.Web.WebView2.Core.dll" "/reference:$app\Microsoft.Web.WebView2.WinForms.dll" desktop\AgentMeter.cs
 if($LASTEXITCODE){throw 'App compilation failed'}
 [IO.Compression.ZipFile]::CreateFromDirectory($app,"$build\app.zip")
-$setup = "$out\AgentMeter-1.1.0-win-x64-Setup.exe"
+$setup = "$out\AgentMeter-1.2.0-win-x64-Setup.exe"
 & $csc @common "/out:$setup" "/resource:$build\app.zip,app.zip" /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll desktop\Setup.cs
 if($LASTEXITCODE){throw 'Installer compilation failed'}
 Write-Output $app

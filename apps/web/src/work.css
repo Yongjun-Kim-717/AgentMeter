@@ -28,3 +28,13 @@
 .actor-row{padding:14px}
 .work-actors .small-note{margin:7px 0 12px}
 @media(max-width:850px){.work-check,.work-links{flex-direction:column;align-items:stretch;gap:8px}.work-check h3{font-size:17px}.current-request{flex-wrap:wrap}.work-summary>div{padding:10px}.work-links button{width:100%}}
+
+.work-check>div{min-width:0}
+.work-check .focus-role{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:6px 0 3px}
+.work-check .focus-timeline{background:var(--accent);color:white}
+.work-check .focus-timeline:hover{filter:brightness(.88)}
+.work-links>.secondary:first-child{flex:1;text-align:left}
+.work-summary .pace-alert{color:#935507}
+.failure-flow{background:#fff4e9;color:#76350e;border-radius:10px;padding:14px 18px;line-height:1.6;overflow-wrap:anywhere;margin:0 0 16px}
+.failure-flow p{margin:4px 0}
+@media(max-width:650px){.work-links>.secondary:first-child{text-align:center}}

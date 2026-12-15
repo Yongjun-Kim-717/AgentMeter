@@ -28,27 +28,35 @@ export function WorkBoard({runId,taskId,cursor,comparison,onHistory,available=tr
   if(!data||data.task.id!==taskId)return <p role="status">작업 분담과 사용량을 확인하고 있습니다.</p>;
   const comparisonWarning=comparison?comparisonSignal(comparison):null,signals=[...data.signals,...(comparisonWarning?[comparisonWarning]:[])],maximum=Math.max(1,...data.trend.map(p=>p.tokens??0));
   const check=workCheck(data,signals,available);
+  const focus=data.agents.find(a=>a.id===check.agentId);
+  const repeat=signals.find(s=>s.failure&&s.failure.agentId===focus?.id)?.failure;
+  const pace=signals.some(s=>s.id==='pace');
+  const openEvidence=signals.some(s=>s.id==='budget'||s.id==='comparison')&&!focus;
   return <div className="work-board">
     <section className={'work-check '+check.level} aria-label="현재 작업 점검">
       <div><span>{({attention:'확인 필요',watch:'주의',unknown:'판단 보류',quiet:'관측 요약'})[check.level]}</span>
-        <h3 role="status">{check.title}</h3><p>{check.next}</p>
+        <h3 role="status">{check.title}</h3>
+        {focus&&<p className="focus-role" title={focus.role}>{focus.kind==='main'?'메인 요청':'담당 작업'} · {focus.role}</p>}
+        <p>{check.next}</p>
       </div>
-      <button className="secondary" onClick={onHistory}>작업 기록 보기</button>
+      {repeat?<ActivityTimeline data={data} runId={runId} focusAgent={check.agentId}/>:openEvidence?
+        <button className="secondary" onClick={()=>setShowSignals(true)}>사용량 근거 보기</button>:
+        <button className="secondary" onClick={onHistory}>작업 기록 보기</button>}
     </section>
     <section className="work-summary" aria-label="현재 요청 진행과 사용량">
       <div><span>이 요청의 관측 사용량</span><strong>{n(data.total)} <small>토큰</small></strong><small>{data.partial?'부분합 · ':''}{data.budgetPercent===null?'메인 + 작업 에이전트':'예산 '+n(data.budget)+'의 '+data.budgetPercent.toFixed(1)+'%'}</small></div>
       <div><span>작업 주체</span><strong>{data.active} <small>진행 중 / {data.agents.length}개</small></strong><small>응답 종료 {data.completed}개</small></div>
-      <div><span>최근 5분 사용량 증가</span><strong>{n(data.recent.tokens)} <small>토큰</small></strong><small>보고 {data.recent.reports}회{data.recent.unknownReports>0?` · 미확인 ${data.recent.unknownReports}회 / 부분합`:''} · 마지막 사용량 보고 {time(data.lastReportAt)}</small></div>
+      <div><span>최근 5분 사용량 증가</span><strong>{n(data.recent.tokens)} <small>토큰</small></strong><small>{pace&&<b className="pace-alert">직전 5분의 {(data.recent.tokens!/data.recent.previousTokens!).toFixed(1)}배 · </b>}보고 {data.recent.reports}회{data.recent.unknownReports>0?` · 미확인 ${data.recent.unknownReports}회 / 부분합`:''} · 마지막 사용량 보고 {time(data.lastReportAt)}</small></div>
     </section>
-    <div className="work-links"><ActivityTimeline data={data} runId={runId} focusAgent={check.agentId}/>
+    <div className="work-links">{repeat?<button className="secondary" onClick={onHistory}>요청과 전체 작업 기록</button>:<ActivityTimeline data={data} runId={runId}/>}
       <button className="secondary" onClick={()=>setShowSignals(true)}>사용량 근거 {signals.length?'('+signals.length+')':''} · 예산 설정</button>
     </div>
     <section className="work-actors"><div className="work-section-heading"><h3>누가 어떤 일을 하고 있나요?</h3></div>
       <p className="small-note">막대는 토큰 사용 비중입니다. 담당 지시와 최근 활동은 각 행을 눌러 확인하세요.</p>
-      <div className="actor-grid" aria-label="에이전트별 담당 작업">{[...data.agents].sort((a,b)=>Number(b.id===check.agentId)-Number(a.id===check.agentId)).map(a=><button key={a.id} className={data.signals.some(s=>s.failure?.agentId===a.id)?"actor-row flagged":"actor-row"} onClick={()=>setActor(a)}>
+      <div className="actor-grid" aria-label="에이전트별 담당 작업">{[...data.agents].sort((a,b)=>Number(b.id===check.agentId)-Number(a.id===check.agentId)).map(a=><button key={a.id} className={data.signals.some(s=>s.failure?.agentId===a.id&&!s.failure.laterSuccess)?"actor-row flagged":"actor-row"} onClick={()=>setActor(a)}>
         <div className="actor-identity"><strong>{a.kind==='main'?'메인':'작업 에이전트'} · {a.id.slice(0,8)}</strong><span className={`status ${a.status}`}>{state(a.status)}</span></div>
         <div className="actor-work"><strong>{a.role}</strong><small>최근 활동 {time(a.activity?.at??null)} · {a.activity?.text?.replace(/\s+/gu,' ').slice(0,140)??a.activity?.tool??a.activity?.operation??'공개 활동 미기록'}</small></div>
-        <div className="actor-usage"><strong>{n(a.tokens)} 토큰</strong>{!!data.signals.find(s=>s.id.startsWith('failure:')&&s.id.includes(a.id))&&<small style={{color:'#973e16'}}>{data.signals.find(s=>s.id.startsWith('failure:')&&s.id.includes(a.id))?.title.split(' · ').at(-1)}</small>}<span>{a.share===null?'비중 미확인':`${a.share.toFixed(1)}%`}{a.unknownReports>0?' · 부분합':''}</span>{a.share!==null?<meter aria-label={`${a.id.slice(0,8)} 토큰 비중`} min={0} max={100} value={a.share}/>:<span className="unknown-bar">미확인</span>}</div>
+        <div className="actor-usage"><strong>{n(a.tokens)} 토큰</strong>{!!data.signals.find(s=>s.failure?.agentId===a.id)&&<small style={{color:'#973e16'}}>{data.signals.find(s=>s.failure?.agentId===a.id)?.title.split(' · ').at(-1)}</small>}<span>{a.share===null?'비중 미확인':`${a.share.toFixed(1)}%`}{a.unknownReports>0?' · 부분합':''}</span>{a.share!==null?<meter aria-label={`${a.id.slice(0,8)} 토큰 비중`} min={0} max={100} value={a.share}/>:<span className="unknown-bar">미확인</span>}</div>
       </button>)}</div>
       <p className="small-note">내부 승인 검토 {data.reviews}개 · {n(data.reviewTokens)} 토큰은 별도입니다. 위 합계·비중·주의 판단에는 포함하지 않습니다.</p>
     </section>

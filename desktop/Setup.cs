@@ -5,15 +5,15 @@ using System.Reflection;
 using System.Diagnostics;
 using System.Windows.Forms;
 
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 [assembly: AssemblyProduct("AgentMeter Setup")]
 static class Setup {
-    const string title="AgentMeter 1.1.0 설치";
+    const string title="AgentMeter 1.2.0 설치";
     [STAThread] static int Main(string[] args) {
         Application.EnableVisualStyles();
         try {
             string home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"AgentMeter");
-            string folder=Path.Combine(home,"app-1.1.0");
+            string folder=Path.Combine(home,"app-1.2.0");
             string exe=Path.Combine(folder,"AgentMeter.exe");
             string shortcut=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"AgentMeter.lnk");
             bool only=args.Length==1 && args[0]=="--install-only";

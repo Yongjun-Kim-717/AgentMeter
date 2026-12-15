@@ -1,5 +1,5 @@
 export type Row = Record<string, unknown>;
-export interface UsageSignal { id: string; title: string; evidence: string; caution: string; failure?: { agentId:string; label:string; count:number } }
+export interface UsageSignal { id: string; title: string; evidence: string; caution: string; failure?: { agentId:string; label:string; count:number; laterSuccess:boolean; lastFailureAt:string; successAt:string|null } }
 export interface WorkAgent extends TaskAgent { role: string; roleEvidence: TraceEvent | null; activity: TraceEvent | null; share: number | null; recentTokens: number | null }
 export interface ActivityBucket {
   from:string; to:string; agentId:string; tokens:number|null; reports:number; unknown:number;
