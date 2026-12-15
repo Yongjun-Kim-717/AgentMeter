@@ -7,7 +7,7 @@ import './timeline.css';
 const count=(n:number|null)=>n===null?'미확인':n.toLocaleString('ko-KR');
 const time=(at:string)=>new Date(at).toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const who=(work:WorkProgress,id:string)=>work.agents.find(a=>a.id===id)?.kind==='main'?'메인':'작업 '+id.slice(0,8);
-export function ActivityTimeline({data,runId}:{data:WorkProgress;runId:string}){
+export function ActivityTimeline({data,runId,focusAgent}:{data:WorkProgress;runId:string;focusAgent?:string|undefined}){
   const [view,setView]=useState<WorkProgress|null>(null);
   const [agent,setAgent]=useState('');
   const [loading,setLoading]=useState(false);
@@ -26,10 +26,10 @@ export function ActivityTimeline({data,runId}:{data:WorkProgress;runId:string}){
   };
   const latest=view?.recent.to===data.recent.to;
   return <>
-    <button className="activity-entry" onClick={()=>{setView(data);setAgent('');setError('');}}>
-      <span><small>최근 10분 · 가장 많이 증가한 1분</small>
+    <button className="activity-entry" onClick={()=>{setView(data);setAgent(focusAgent??'');setError('');}}>
+      <span>{focusAgent?<strong>실패한 에이전트의 최근 10분</strong>:<><small>최근 10분 · 가장 많이 증가한 1분</small>
         <strong>{peak?who(data,peak.agentId)+'  +'+count(peak.tokens)+' 토큰'+(peak.unknown?' (부분합)':''):'확인된 증가량 없음'}</strong>
-        {peak&&<small>{time(peak.from)} – {time(peak.to)} · {peak.labels.join(' · ')||'같은 구간에 활동 기록 없음'}</small>}
+        {peak&&<small>{time(peak.from)} – {time(peak.to)} · {peak.labels.join(' · ')||'같은 구간에 활동 기록 없음'}</small>}</>}
       </span><span>활동 타임라인 보기 →</span>
     </button>
     {view&&<Modal title="활동과 토큰 증가 타임라인" onClose={()=>setView(null)}>

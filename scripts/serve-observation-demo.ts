@@ -20,6 +20,10 @@ for(let i=0;i<2;i++){
 const monitor={demo:true,state:'watching',workspace:'demo',sessions:2,lastScanAt:now.toISOString(),lastEventAt:now.toISOString(),issues:[],intervalMs:1000};
 const observer={start(){},close:async()=>{},status:()=>monitor,projects:()=>[{...project,monitor}]} as unknown as DesktopObserver;
 const manager={approvals:()=>[],results:()=>({}),isLive:()=>false,close:async()=>{}} as unknown as RuntimeManager;
-const service=await startService({demoTime:now,store,manager,observer,root:process.cwd(),port:4318,workspaces:[]});
+const service=await startService({demoTime:now,store,manager,observer,root:process.cwd(),port:process.env.AGENTMETER_DESKTOP==='1'?0:4318,workspaces:[]});
+if(process.env.AGENTMETER_DESKTOP==='1'){
+  process.stdin.once('end',async()=>{await service.close();store.close();});
+  process.stdin.resume();
+}
 console.log(JSON.stringify({origin:service.origin,synthetic:true,modelCalls:0}));
 console.log('예시 데이터만 표시합니다. 종료하려면 Ctrl+C를 누르세요.');

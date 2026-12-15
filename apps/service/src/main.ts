@@ -22,3 +22,8 @@ let closing = false;
 const close = async () => { if (closing) return; closing = true; await service.close(); store.close(); };
 process.on('SIGINT', () => { void close(); });
 process.on('SIGTERM', () => { void close(); });
+if(process.env.AGENTMETER_DESKTOP==='1'){
+  // The desktop host owns the pipe. EOF also covers an unexpected host exit.
+  process.stdin.once('end',()=>void close());
+  process.stdin.resume();
+}

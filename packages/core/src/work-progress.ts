@@ -36,7 +36,7 @@ export function renderWorkProgress(task:TaskSummary,actors:WorkAgent[],points:Wo
   const recent=sum(current.map(p=>p.tokens)),before=sum(prior.map(p=>p.tokens)),budgetPercent=budget&&total!==null?100*total/budget:null;
   const {buckets,repeats}=timeline(actors,points,activities,end);
   const signals:UsageSignal[]=[...repeats];
-  if(budgetPercent!==null&&budgetPercent>=80)signals.push({id:'budget',title:budgetPercent>=100?'설정한 요청 예산을 넘었습니다':'요청 예산에 가까워졌습니다',evidence:`확인된 ${total!.toLocaleString('ko-KR')} / 설정 예산 ${budget!.toLocaleString('ko-KR')} 토큰 · ${budgetPercent.toFixed(1)}% (주의 기준 80%)`,caution:`사용자가 정한 참고 예산이며 자동 중단하지 않습니다.${partial?' 일부 사용량이 미확인이므로 실제 사용량은 더 클 수 있습니다.':''}`});
+  if(budgetPercent!==null&&budgetPercent>=80)signals.push({id:'budget',title:budgetPercent>100?'설정한 요청 예산을 넘었습니다':budgetPercent===100?'설정한 요청 예산에 도달했습니다':'요청 예산에 가까워졌습니다',evidence:`확인된 ${total!.toLocaleString('ko-KR')} / 설정 예산 ${budget!.toLocaleString('ko-KR')} 토큰 · ${budgetPercent.toFixed(1)}% (주의 기준 80%)`,caution:`사용자가 정한 참고 예산이며 자동 중단하지 않습니다.${partial?' 일부 사용량이 미확인이므로 실제 사용량은 더 클 수 있습니다.':''}`});
   if(current.length>=2&&prior.length>=2&&current.every(p=>p.tokens!==null)&&prior.every(p=>p.tokens!==null)&&recent!==null&&before!==null&&before>0&&recent>=10000&&recent>=2*before)
     signals.push({id:'pace',title:'최근 토큰 증가량이 커졌습니다',evidence:`최근 5분 ${recent.toLocaleString('ko-KR')} / 직전 5분 ${before.toLocaleString('ko-KR')} 토큰 · ${(recent/before).toFixed(1)}배. 기준: 각 구간 보고 2회 이상, 최근 1만 토큰 이상·2배 이상.`,caution:'보고 저장 시각 기준입니다. 지연된 보고가 몰릴 수 있으며 낭비나 실행 속도를 뜻하지 않습니다.'});
   const lastActivity=agents.map(a=>a.activity).filter((e):e is NonNullable<typeof e>=>!!e).sort((a,b)=>b.at.localeCompare(a.at)||b.sequence-a.sequence)[0]??null;

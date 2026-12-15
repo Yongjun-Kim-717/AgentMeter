@@ -53,7 +53,7 @@ export function timeline(agents:TaskAgent[],points:WorkPoint[],activities:Activi
   for(const [key,g] of failures){
     if(g.times.length<3)continue;
     const who=(roles.get(g.agentId)==='main'?'메인':'작업 에이전트')+' · '+g.agentId.slice(0,8);
-    repeats.push({id:'failure:'+key,title:who+' · '+g.label+' '+g.times.length+'회',
+    repeats.push({id:'failure:'+key,failure:{agentId:g.agentId,label:g.label,count:g.times.length},title:who+' · '+g.label+' '+g.times.length+'회',
       evidence:'최근 5분에 같은 주체·도구·종료 코드로 실패가 3회 이상 기록됐습니다. 마지막 기록 '+new Date(g.times.at(-1)!).toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul'}),
       caution:'종료 코드가 없으면 실패 상태로 묶습니다. 같은 명령의 재시도인지, 토큰 증가의 원인인지는 확인할 수 없습니다.'});
   }
